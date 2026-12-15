@@ -1,7 +1,23 @@
 # Panduan Menyiapkan Proyek SIGAP BALITA di GitHub
 
-Panduan ini untuk Windows + PowerShell. Sekali siap, link GitHub bisa dijadikan
-kode QR untuk penguji.
+Panduan ini untuk Windows + PowerShell: **menyimpan dan berbagi kode sumber**,
+bukan menjalankan aplikasi di internet.
+
+### GitHub ≠ aplikasi jalan (penting untuk sidang)
+
+URL seperti `https://github.com/USER/sigap-balita` hanya halaman **repo** (README,
+folder kode). Di situ **tidak ada** FastAPI, **tidak ada** PostgreSQL, dan
+**tidak ada** proxy `/api/v1`. Kalau juri cuma scan QR ke GitHub, mereka tidak
+bisa login ke sistem pakar yang hidup.
+
+Wajib sidang pakai GitHub + QR yang membuka demo: ikuti **`docs/SIDANG_PAKAI_GITHUB.md`**
+(GitHub Pages + deploy Vercel/Render dari repo yang sama). Cadangan offline:
+**`start-sigap-hp.bat`** (`docs/AKSES_HP_JURI.md`).
+
+Kalau yang terbuka cuma **halaman login** tapi setelah login gagal / “tidak dapat
+menghubungi server”, biasanya frontend sempat di-host statis (GitHub Pages, dll.)
+tanpa backend — itu wajar; solusinya bukan di setting GitHub, tapi jalankan
+backend + DB atau deploy penuh (bagian akhir panduan ini).
 
 ---
 
@@ -147,14 +163,31 @@ Masukkan SVG ke Word/PowerPoint (Insert → Pictures) atau PNG ke slide.
 QR untuk link lain (video demo YouTube *unlisted*, laporan PDF Google Drive
 yang di-share "anyone with the link") caranya sama — ganti URL-nya saja.
 
-> Catatan: QR ke `http://localhost:3000` tidak bisa dipakai orang lain —
-> localhost di HP penguji adalah HP itu sendiri. QR harus mengarah ke URL
-> publik. Untuk repo Private, penguji perlu login GitHub dan sudah diundang
-> sebagai Collaborator.
+> QR repo GitHub = **kode sumber**, bukan aplikasi jalan. Untuk demo login +
+> penilaian di HP: QR ke `http://IP_LAPTOP:3000` (`start-sigap-hp.bat`, lihat
+> `AKSES_HP_JURI.md`). Repo Private: juri perlu undangan Collaborator + login
+> GitHub.
 
 ---
 
-## 6. Kalau tidak sengaja terlanjur commit `node_modules` / `.venv`
+## 6. (Opsional) Hosting “online” dari repo GitHub
+
+GitHub tidak menjalankan FastAPI/PostgreSQL. Kalau Anda **harus** punya URL
+`https://...` tanpa laptop hidup, perlu **layanan lain** yang dihubungkan ke
+repo (bukan setting di dalam repo saja):
+
+1. **Database + API**: Railway atau Render — deploy folder `backend/`, set
+   `DATABASE_URL` ke PostgreSQL hosted, `AUTO_SEED=true` sekali.
+2. **Web**: Vercel — impor repo, root directory `frontend/`, environment
+   `API_URL=https://URL-API-ANDA` (tanpa `/api/v1` di akhir).
+3. QR sidang: `python tools\buat_qr_demo.py "https://nama-proyek.vercel.app"`
+
+Untuk sidang kampus, biasanya **lebih aman dan stabil** pakai laptop +
+`start-sigap-hp.bat` (data tidak terbuka di internet).
+
+---
+
+## 7. Kalau tidak sengaja terlanjur commit `node_modules` / `.venv`
 
 Masih bisa dibersihkan sebelum push:
 
@@ -180,7 +213,7 @@ git push -u origin main --force
 
 ---
 
-## 7. Alternatif tanpa terminal: GitHub Desktop
+## 8. Alternatif tanpa terminal: GitHub Desktop
 
 Bila lebih suka klik-klik: install **GitHub Desktop** (https://desktop.github.com),
 login, **File → Add local repository** → pilih `C:\Users\Acer\sigap-balita` →

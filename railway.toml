@@ -1,0 +1,9 @@
+# File ini sengaja kosong (komentar saja), jangan diisi konfigurasi Docker.
+#
+# Railway membaca konfigurasi dari folder Root Directory service.
+# Untuk SIGAP: set Root Directory = `backend` di dashboard Railway,
+# lalu konfigurasi diambil dari `backend/railway.toml`.
+#
+# Build context Docker harus = backend/ karena Dockerfile memakai
+# `COPY requirements.txt ./` (path relatif terhadap folder backend).
+# Kalau Anda mengarahkan Dockerfile dari root repo, COPY akan gagal.

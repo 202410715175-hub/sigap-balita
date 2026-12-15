@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIGAP BALITA — Demo</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; background: #f0fdfa; color: #134e4a; }
+    body { max-width: 32rem; margin: 2rem auto; padding: 0 1rem; text-align: center; }
+    h1 { font-size: 1.35rem; margin-bottom: 0.25rem; }
+    p { line-height: 1.5; color: #334155; }
+    a.btn {
+      display: inline-block; margin: 1rem 0; padding: 0.85rem 1.5rem;
+      background: #0d9488; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600;
+    }
+    a.btn:hover { background: #0f766e; }
+    .muted { font-size: 0.85rem; }
+    code { background: #e2e8f0; padding: 0.1rem 0.35rem; border-radius: 4px; }
+  </style>
+  <script>
+    // Setelah deploy Vercel: ganti URL di bawah, commit & push (lihat docs/SIDANG_PAKAI_GITHUB.md).
+    var DEMO_URL = "https://GANTI-NAMA-PROYEK-VERCEL.vercel.app";
+    var DEMO_READY = DEMO_URL.indexOf("GANTI-") === -1;
+  </script>
+</head>
+<body>
+  <h1>SIGAP BALITA</h1>
+  <p>Sistem pakar rekomendasi tata laksana balita berisiko stunting.</p>
+  <p id="status">Memuat…</p>
+  <p><a id="open" class="btn" href="#">Buka aplikasi demo</a></p>
+  <p class="muted">Akun uji: <code>kader</code> / <code>kader123</code></p>
+  <p class="muted"><a href="https://github.com/GANTI-USERNAME/sigap-balita">Kode sumber di GitHub</a></p>
+  <script>
+    var open = document.getElementById("open");
+    var status = document.getElementById("status");
+    if (!DEMO_READY) {
+      status.textContent = "URL demo belum disetel di docs/index.html. Ikuti panduan SIDANG_PAKAI_GITHUB.md.";
+      open.href = "https://github.com/GANTI-USERNAME/sigap-balita/blob/main/docs/SIDANG_PAKAI_GITHUB.md";
+      open.textContent = "Buka panduan deploy";
+    } else {
+      status.textContent = "Anda akan diarahkan ke aplikasi demo (hosting terpisah, repo tetap di GitHub).";
+      open.href = DEMO_URL;
+      open.textContent = "Buka aplikasi demo";
+      setTimeout(function () { window.location.replace(DEMO_URL); }, 2500);
+    }
+  </script>
+</body>
+</html>

@@ -20,6 +20,10 @@ Prasyarat: **Python 3.11+**, **Node.js 20+**, dan **PostgreSQL 17** lokal
    dua jendela:
    - **SIGAP API :8000** — backend FastAPI + seed otomatis dari Excel ke PostgreSQL
    - **SIGAP Web :3000** — frontend Next.js
+
+   **Demo sidang (juri scan QR di HP):** pakai **`start-sigap-hp.bat`** — WiFi
+   laptop dan HP harus sama. QR otomatis (`qr-demo-juri.png`). Panduan:
+   `docs/AKSES_HP_JURI.md`.
 2. Buka **http://localhost:3000**, masuk dengan akun demo di bawah.
 3. Dokumentasi API interaktif: **http://localhost:8000/docs**.
 

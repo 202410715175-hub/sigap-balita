@@ -8,4 +8,10 @@ __pycache__/
 *.db
 *.sqlite3
 .env
-backend/seed/Rekap_Posyandu_Kalimas_2026.xlsx
+# Seed Excel: untuk deploy Render/Vercel harus ikut di repo (repo disarankan Private).
+# Jangan commit jika Anda tidak ingin data Posyandu di cloud — uncomment baris di bawah:
+# backend/seed/Rekap_Posyandu_Kalimas_2026.xlsx
+qr-demo-juri.svg
+qr-demo-juri.png
+kode-qr*.svg
+kode-qr*.png

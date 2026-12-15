@@ -1,0 +1,12 @@
+# Konfigurasi Railway untuk service API SIGAP.
+# Pakai file ini bila Root Directory service = `backend` (disarankan).
+# Dockerfile ada di folder yang sama, jadi cukup nama file.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/api/v1/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"

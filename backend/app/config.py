@@ -7,6 +7,19 @@ from functools import lru_cache
 from pathlib import Path
 
 
+def _normalize_database_url(url: str) -> str:
+    """Render dan layanan cloud sering memberi ``postgres://`` atau ``postgresql://``.
+
+    SQLAlchemy + driver psycopg3 membutuhkan ``postgresql+psycopg://``.
+    """
+    raw = url.strip()
+    if raw.startswith("postgres://"):
+        return "postgresql+psycopg://" + raw[len("postgres://") :]
+    if raw.startswith("postgresql://") and not raw.startswith("postgresql+"):
+        return "postgresql+psycopg://" + raw[len("postgresql://") :]
+    return raw
+
+
 class Settings:
     """Pengaturan runtime; semua bisa dioverride lewat environment."""
 
@@ -17,9 +30,11 @@ class Settings:
 
         # Default: PostgreSQL lokal (database sigap_balita). Dapat diganti lewat
         # environment DATABASE_URL, mis. ke SQLite saat menjalankan uji otomatis.
-        self.database_url = os.getenv(
-            "DATABASE_URL",
-            "postgresql+psycopg://postgres:admin123@localhost:5432/sigap_balita",
+        self.database_url = _normalize_database_url(
+            os.getenv(
+                "DATABASE_URL",
+                "postgresql+psycopg://postgres:admin123@localhost:5432/sigap_balita",
+            )
         )
         self.secret_key = os.getenv(
             "SECRET_KEY", "ganti-dengan-kunci-rahasia-produksi"
