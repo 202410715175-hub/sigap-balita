@@ -1,0 +1,11 @@
+node_modules/
+frontend/.next/
+frontend/out/
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.db
+*.sqlite3
+.env
+backend/seed/Rekap_Posyandu_Kalimas_2026.xlsx

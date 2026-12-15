@@ -1,0 +1,15 @@
+# Dependensi backend SIGAP BALITA
+# Versi memakai rentang >= agar tersedia wheel untuk Python 3.11 - 3.14.
+fastapi>=0.115
+uvicorn>=0.34
+SQLAlchemy>=2.0.36
+psycopg[binary]>=3.2
+pydantic>=2.10
+python-multipart>=0.0.20
+bcrypt>=4.1
+PyJWT>=2.10
+openpyxl>=3.1.5
+
+# Pengujian
+pytest>=8.3
+httpx>=0.28
