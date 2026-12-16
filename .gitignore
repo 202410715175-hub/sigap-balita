@@ -15,3 +15,7 @@ qr-demo-juri.svg
 qr-demo-juri.png
 kode-qr*.svg
 kode-qr*.png
+
+frontend/.env.local
+.env.local
+.env
